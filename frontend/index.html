@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2125">
+  <title>Haptilisten</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-horn" viewBox="0 0 48 48"><path d="M6 30v-6l4-9c.6-1.4 2-2 3.4-2h13.2c1.4 0 2.8.6 3.4 2l4 9v6a2 2 0 0 1-2 2h-2v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3H15v3a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-3H8a2 2 0 0 1-2-2Zm5.5-8h19l-2.6-6H14.1ZM12 29a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm16 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="currentColor"/><path d="M38 17c2 2 3 4.4 3 7s-1 5-3 7M42 13c3 3 4.5 6.8 4.5 11S45 32 42 35" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 48 48"><path d="M14 36V24a10 10 0 0 1 20 0v12Z" fill="currentColor"/><rect x="9" y="37" width="30" height="5" rx="1.5" fill="currentColor"/><path d="M24 4v6M8.4 10.4l4.2 4.2M39.6 10.4l-4.2 4.2M3 24h5M40 24h5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-alarm" viewBox="0 0 48 48"><path d="M24 5a3 3 0 0 1 3 3v1.3A13 13 0 0 1 37 22v8l4 5v2H7v-2l4-5v-8A13 13 0 0 1 21 9.3V8a3 3 0 0 1 3-3Zm-5 34h10a5 5 0 0 1-10 0Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="top">
+    <h1 class="brand">Haptilisten</h1>
+    <p class="conn" id="conn" data-state="off">Not connected</p>
+  </header>
+
+  <p class="banner" id="no-vibe" hidden>
+    This browser can't vibrate, so you'll get visual alerts only. For vibration, use Chrome on an Android phone.
+  </p>
+
+  <main>
+    <!-- LISTEN -->
+    <section class="view" id="view-listen" aria-labelledby="tab-listen">
+      <button class="listen-btn" id="listen-btn" type="button">
+        <span class="listen-label" id="listen-label">Start listening</span>
+        <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
+      </button>
+      <p class="hint" id="listen-hint">Keep this screen open. Phones stop vibrating for pages in the background.</p>
+
+      <ul class="lanes" id="lanes" aria-label="What Haptilisten listens for"></ul>
+
+      <p class="last" id="last-alert" aria-live="polite"></p>
+    </section>
+
+    <!-- LEARN -->
+    <section class="view" id="view-learn" aria-labelledby="tab-learn" hidden>
+      <h2>Learn the three patterns</h2>
+      <p class="lede">Each alert has its own rhythm. Feel each one a few times, then test yourself without looking.</p>
+      <div class="learn-list" id="learn-list"></div>
+
+      <div class="quiz" id="quiz">
+        <h3>Test yourself</h3>
+        <p id="quiz-intro">12 rounds. Each round plays one pattern; pick what you felt. Try it with the phone in your pocket too.</p>
+        <div class="quiz-stage" id="quiz-stage" hidden>
+          <p class="quiz-count" id="quiz-count"></p>
+          <button class="btn primary" id="quiz-play" type="button">Play pattern</button>
+          <div class="quiz-answers" id="quiz-answers"></div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden></div>
+        <button class="btn" id="quiz-start" type="button">Start test</button>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="view" id="view-history" aria-labelledby="tab-history" hidden>
+      <h2>Recent alerts</h2>
+      <ol class="history" id="history"></ol>
+      <p class="empty" id="history-empty">No alerts yet. When Haptilisten hears a horn, siren or alarm, it shows up here.</p>
+      <button class="btn quiet" id="history-clear" type="button" hidden>Clear history</button>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings" aria-labelledby="tab-settings" hidden>
+      <h2>Settings</h2>
+      <div class="field">
+        <label for="sensitivity">Sensitivity</label>
+        <input type="range" id="sensitivity" min="0" max="1" step="0.05" value="0.5">
+        <div class="range-ends"><span>Fewer false alarms</span><span>Catch quieter sounds</span></div>
+      </div>
+      <div class="field">
+        <label for="repeat">While a sound keeps going, remind me every</label>
+        <select id="repeat">
+          <option value="8">8 seconds</option>
+          <option value="15">15 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="120">Don't remind me</option>
+        </select>
+      </div>
+      <label class="switch"><input type="checkbox" id="opt-vibrate" checked><span>Vibrate</span></label>
+      <label class="switch"><input type="checkbox" id="opt-flash" checked><span>Flash the screen</span></label>
+      <label class="switch"><input type="checkbox" id="opt-wake" checked><span>Keep the screen on while listening</span></label>
+
+      <h3>Teach the model</h3>
+      <p>Record sounds from your own street or home: your smoke alarm's test button, a horn, a siren going past. They're saved on the computer running Haptilisten for the next training run.</p>
+      <div class="teach">
+        <select id="teach-label" aria-label="What are you recording?">
+          <option value="horn">Car horn</option>
+          <option value="siren">Siren</option>
+          <option value="alarm">Alarm</option>
+          <option value="background">Something else (no alert)</option>
+        </select>
+        <button class="btn" id="teach-rec" type="button">Record 5 seconds</button>
+      </div>
+      <p class="teach-status" id="teach-status" aria-live="polite"></p>
+
+      <h3>Model</h3>
+      <p id="model-info">Connecting…</p>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-listen" aria-controls="view-listen" aria-selected="true">Listen</button>
+    <button role="tab" id="tab-learn" aria-controls="view-learn" aria-selected="false">Learn</button>
+    <button role="tab" id="tab-history" aria-controls="view-history" aria-selected="false">History</button>
+    <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false">Settings</button>
+  </nav>
+
+  <div class="alert" id="alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" hidden>
+    <svg class="alert-icon" aria-hidden="true"><use id="alert-use" href="#i-horn"/></svg>
+    <h2 class="alert-title" id="alert-title">Car horn</h2>
+    <p class="alert-sub" id="alert-sub"></p>
+    <div class="alert-strip" id="alert-strip"></div>
+    <button class="btn dismiss" id="alert-dismiss" type="button">Dismiss</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

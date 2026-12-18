@@ -1,0 +1,4 @@
+model,val_accuracy,val_macro_f1,test_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,test_weighted_f1,head_trainable_parameters,head_scaler_values,backbone_parameters,total_parameters,size_kb,train_seconds
+logistic C=0.1,0.873,0.7924,0.8383,0.7207,0.9114,0.7764,0.8529,4100,2048,,,41.5,3.5
+logistic C=1,0.8683,0.7854,0.8465,0.7254,0.9143,0.783,0.8596,4100,2048,,,41.5,5.9
+mlp 256,0.9028,0.8222,0.8872,0.8206,0.9166,0.86,0.8933,263428,2048,,,3120.1,10.8
