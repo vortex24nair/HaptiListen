@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Datasets: never upload the audio (size and licences). Keep the SOURCE.md notes.
+datasets/*/*
+!datasets/*/SOURCE.md
+
+# Generated training data (large, rebuilt by the training scripts)
+data/manifest.csv
+data/embeddings.npz
+data/quiz_results.jsonl
+
+# Your own recordings stay private
+data/custom/**/*.wav
+data/custom/**/*.mp3
+data/custom/**/*.flac
+!data/custom/**/.gitkeep
+
+# Training runs (the charts you want to show are copied into docs/images/results/)
+results/
+
+# The trained model IS uploaded so others can run the app without training:
+#   models/head.joblib, models/metrics.json, models/report.md
+models/benchmark.*
+
+# HTTPS certificate and private key: never upload
+certs/
+
+# Go baseline build output
+benchmarks/go_alert_baseline/go_alert_baseline
+benchmarks/go_alert_baseline/go_alert_baseline.exe
+benchmarks/go_alert_baseline/go.sum
