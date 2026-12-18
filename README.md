@@ -181,7 +181,7 @@ You need **Python 3.10-3.13** and about 3 GB of free disk space for TensorFlow. 
 <summary><b>macOS</b></summary>
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/haptilisten.git
+git clone https://github.com/vortex24nair/haptilisten.git
 cd haptilisten
 python3 -m venv .venv
 source .venv/bin/activate
